@@ -1,0 +1,23 @@
+.course-section { padding-block: 56px; }
+.course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.course-card { display: flex; flex-direction: column; padding: 30px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.course-badge { background: var(--panel); color: var(--ink); padding: 4px 10px; border-radius: 2px; }
+.course-card h3 { margin-top: 30px; font-size: 1.9rem; }
+.course-card > p { margin-block: 18px 28px; color: var(--muted); font-size: 15px; }
+.course-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: auto; padding-top: 18px; font-size: 12px; color: var(--muted); }
+.past-course { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 28px; padding-block: 28px; border-top: 1px solid var(--line); }
+.past-course .eyebrow { padding-top: 5px; font-size: 13px; }
+.past-course h3 { font-size: 1.5rem; }
+.teaching-contact { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 36px; margin-bottom: 72px; background: var(--panel); border-radius: 4px; }
+.teaching-contact h2 { font-size: 1.9rem; margin-top: 12px; }
+.teaching-contact .button { flex-shrink: 0; }
+@media (max-width: 800px) {
+  .course-card { padding: 24px; }
+  .past-course { grid-template-columns: 120px 1fr; gap: 20px; }
+  .teaching-contact { align-items: start; flex-direction: column; padding: 28px; }
+}
+@media (max-width: 600px) {
+  .course-grid { grid-template-columns: 1fr; }
+  .past-course { grid-template-columns: 1fr; gap: 14px; }
+}

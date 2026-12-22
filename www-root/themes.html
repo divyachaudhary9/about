@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An independent theme experiment for Divya Chaudhary's website: compare lighter backgrounds, black text, fonts, and readability without changing the existing pages.">
+  <title>Theme Studio | Divya Chaudhary</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ffffff; color: #000000; font: 17px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1, h2, h3, h4, p { margin: 0; }
+    a { color: #174ea6; text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #174ea6; outline-offset: 5px; }
+    code { font-size: 0.9em; overflow-wrap: anywhere; }
+    .container { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: absolute; top: -100px; left: 16px; padding: 10px 16px; background: #ffffff; border: 2px solid #000000; z-index: 1; }
+    .skip-link:focus { top: 10px; }
+    .studio-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-block: 22px; border-bottom: 1px solid #c5cbd1; font-size: 16px; }
+    .studio-label { font-weight: 700; }
+    .studio-intro { max-width: 860px; padding-block: 52px 28px; }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { margin-block: 12px 20px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -0.035em; }
+    .studio-intro > p + p { margin-top: 16px; }
+    .theme-jumps { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .theme-jumps a { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 16px; border: 1px solid #aeb8c2; border-radius: 6px; color: #000000; font-size: 15px; text-decoration: none; }
+    .theme-jumps a:hover { border-color: #000000; text-decoration: underline; }
+    .guide { padding: 24px; border: 1px solid #c5cbd1; border-radius: 8px; margin-bottom: 34px; }
+    .guide h2 { font-size: 20px; }
+    .guide ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 32px; padding-left: 22px; margin-block: 14px; font-size: 15px; }
+    .guide p { font-size: 15px; }
+    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+    .theme-card {
+      --surface: #ffffff;
+      --text: #000000;
+      --secondary: #000000;
+      --accent: #174ea6;
+      --panel: #f0f4fa;
+      --heading-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --body-size: 18px;
+      --leading: 1.75;
+      --heading-weight: 600;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      border: 1px solid #aeb8c2;
+      border-radius: 10px;
+      scroll-margin-top: 24px;
+    }
+    .theme-card:target { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .theme-classic {
+      --accent: #1d4d38;
+      --panel: #f1f5f2;
+      --heading-font: Georgia, "Times New Roman", serif;
+      --body-font: Georgia, "Times New Roman", serif;
+      --heading-weight: 400;
+      --leading: 1.8;
+    }
+    .theme-daylight {
+      --surface: #fffef8;
+      --accent: #6b3818;
+      --panel: #f7f0e5;
+      --heading-font: Georgia, "Times New Roman", serif;
+      --body-font: Arial, Helvetica, sans-serif;
+      --heading-weight: 400;
+    }
+    .theme-cool {
+      --surface: #f5f9ff;
+      --accent: #273c75;
+      --panel: #e9f0fd;
+      --heading-font: Verdana, Geneva, sans-serif;
+      --body-font: Verdana, Geneva, sans-serif;
+    }
+    .theme-original {
+      --surface: #f8f6f0;
+      --text: #203d34;
+      --secondary: #59665d;
+      --accent: #79513b;
+      --panel: #e8ecdf;
+      --heading-font: Georgia, "Times New Roman", serif;
+      --body-font: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --body-size: 17px;
+      --leading: 1.7;
+      --heading-weight: 400;
+    }
+    .card-heading { padding: 24px 28px; border-bottom: 1px solid #c5cbd1; border-radius: 10px 10px 0 0; background: #ffffff; }
+    .card-heading .eyebrow { font-size: 12px; }
+    .card-heading h2 { margin-top: 4px; font-size: 24px; line-height: 1.3; }
+    .card-heading > p:last-child { margin-top: 8px; font-size: 15px; }
+    .sample { padding: 28px; background: var(--surface); color: var(--text); font-family: var(--body-font); font-size: var(--body-size); line-height: var(--leading); }
+    .sample-nav { display: flex; flex-wrap: wrap; gap: 6px 22px; border-bottom: 1px solid currentColor; padding-bottom: 16px; margin-bottom: 28px; font-size: 17px; }
+    .sample-nav a, .sample-nav strong { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
+    .sample-nav strong { font-weight: 700; }
+    .sample h3 { font-family: var(--heading-font); font-weight: var(--heading-weight); font-size: 32px; letter-spacing: -0.025em; line-height: 1.2; }
+    .sample-role { margin-block: 16px 8px; font-weight: 600; }
+    .sample-secondary { color: var(--secondary); }
+    .sample h4 { font-family: var(--heading-font); font-size: 23px; font-weight: var(--heading-weight); line-height: 1.35; margin-block: 28px 12px; }
+    .sample a { color: var(--accent); }
+    .sample a:focus-visible { outline-color: var(--accent); }
+    .sample .sample-nav a { color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-block: 22px; list-style: none; font-size: 14px; }
+    .tags li { padding: 5px 10px; background: var(--panel); border: 1px solid currentColor; border-radius: 4px; }
+    .course-sample { padding: 18px; background: var(--panel); margin-block: 24px; }
+    .course-sample h4 { font-size: 20px; margin: 0 0 10px; }
+    .course-sample p { font-size: 16px; }
+    .sample-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+    .sample .sample-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border: 2px solid var(--accent); border-radius: 4px; background: var(--accent); color: #ffffff; font: 600 16px/1.5 var(--body-font); text-decoration: none; }
+    .sample-button:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+    .sample-actions > a:not(.sample-button) { display: inline-flex; align-items: center; min-height: 46px; font-size: 16px; }
+    .specifications { padding: 24px 28px; border-top: 1px solid #c5cbd1; background: #ffffff; border-radius: 0 0 10px 10px; font-size: 15px; }
+    .specifications h3 { font-size: 17px; }
+    .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 18px; }
+    .specs div { min-width: 0; }
+    .specs dt { font-weight: 600; }
+    .specs dd { margin: 4px 0 0; }
+    .swatch { display: inline-block; vertical-align: middle; width: 18px; height: 18px; margin-right: 7px; border: 1px solid #757575; border-radius: 50%; }
+    .swatch-background { background: var(--surface); }
+    .swatch-text { background: var(--text); }
+    .swatch-accent { background: var(--accent); }
+    .contrast { padding-top: 16px; border-top: 1px solid #c5cbd1; }
+    summary { cursor: pointer; min-height: 44px; padding-block: 10px; font-weight: 600; }
+    .technical-details { margin-top: 8px; }
+    .technical-details p { margin-block: 8px; }
+    .reference { margin-block: 36px; border-top: 1px solid #c5cbd1; padding-top: 18px; }
+    .reference > summary { font-size: 18px; }
+    .reference > p { margin-block: 12px 24px; max-width: 800px; }
+    .reference .theme-card { max-width: 720px; margin-inline: auto; }
+    .decision-note { border-top: 1px solid #c5cbd1; padding-block: 28px 42px; margin-top: 36px; }
+    .decision-note h2 { font-size: 22px; margin-bottom: 12px; }
+    .decision-note p { max-width: 850px; }
+    @media (max-width: 900px) {
+      .comparison { grid-template-columns: 1fr; }
+      .guide ul { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 32px); }
+      .studio-intro { padding-top: 36px; }
+      .card-heading, .sample, .specifications { padding: 22px; }
+      .sample h3 { font-size: 28px; }
+      .sample-nav { gap: 4px 14px; font-size: 16px; }
+      .specs { grid-template-columns: 1fr; }
+      .guide { padding: 20px; }
+    }
+    @media print {
+      .container { width: 100%; }
+      .comparison { grid-template-columns: 1fr; }
+      .theme-jumps, .studio-header a, .skip-link { display: none; }
+      .theme-card { break-inside: avoid; }
+      .sample, .tags li, .course-sample, .sample-button { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to theme comparison</a>
+  <div class="container">
+    <header class="studio-header">
+      <p class="studio-label">Divya Chaudhary / Theme studio</p>
+      <a href="index.html">See the website in option 04 &rarr;</a>
+    </header>
+    <main id="main">
+      <div class="studio-intro">
+        <p class="eyebrow">A readability experiment</p>
+        <h1>A lighter page.<br>A clearer read.</h1>
+        <p>Four alternatives, all with <strong>pure black body and secondary text</strong>. Compare the same content with different backgrounds, fonts, and accent colors. The first two share the same white background so you can focus on the type.</p>
+        <p><strong>Option 04 is now applied to the preview website.</strong> This page keeps the alternatives for comparison. Sample links open the themed website; jumping between samples does not change the selected theme.</p>
+      </div>
+      <nav class="theme-jumps" aria-label="Jump to a theme">
+        <a href="#theme-modern">01 &middot; Clear &amp; modern</a>
+        <a href="#theme-classic">02 &middot; Classic editorial</a>
+        <a href="#theme-daylight">03 &middot; Soft daylight</a>
+        <a href="#theme-cool">04 &middot; Cool &amp; clear (selected)</a>
+      </nav>
+      <aside class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">What to try</h2>
+        <ul>
+          <li>Read the paragraph and course names, not just the large heading.</li>
+          <li>Hover over links and use the Tab key to inspect keyboard focus.</li>
+          <li>Compare on your usual screen, at your usual zoom and brightness.</li>
+        </ul>
+        <p>Contrast ratios below measure text against its background. A ratio of 7:1 meets the WCAG AAA contrast threshold for normal text, but personal comfort still matters. These figures are not a full accessibility audit. All fonts are local system fonts; the exact face may vary by device.</p>
+      </aside>
+      <div class="comparison">
+        <article class="theme-card theme-modern" id="theme-modern" aria-labelledby="modern-title">
+          <header class="card-heading">
+            <p class="eyebrow">Option 01</p>
+            <h2 id="modern-title">Clear &amp; modern</h2>
+            <p>Pure white, true black, and a clean system sans-serif.</p>
+          </header>
+          <div class="sample">
+            <nav class="sample-nav" aria-label="Clear and modern sample navigation"><strong>Home</strong><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="contact.html">Contact</a></nav>
+            <h3>Dr. Divya Chaudhary</h3>
+            <p class="sample-role">Associate Teaching Professor</p>
+            <p class="sample-secondary">Khoury College of Computer Sciences<br>Northeastern University &mdash; Seattle</p>
+            <h4>Research with real-world impact.</h4>
+            <p class="reading-sample">My research spans health informatics, social media analysis, machine learning for social good, AI for health, and agentic AI.</p>
+            <ul class="tags" aria-label="Sample research areas"><li>Health informatics</li><li>AI for health</li><li>Agentic AI</li></ul>
+            <div class="course-sample"><h4>In the classroom</h4><p><strong>CS 6140:</strong> Machine Learning<br><strong>CS 6620:</strong> Fundamentals of Cloud Computing</p></div>
+            <div class="sample-actions"><a class="sample-button" href="research.html">Explore research &rarr;</a><a href="contact.html">Get in touch</a></div>
+          </div>
+          <section class="specifications" aria-labelledby="modern-specs">
+            <h3 id="modern-specs">The recipe</h3>
+            <dl class="specs">
+              <div><dt>Background</dt><dd><span class="swatch swatch-background" aria-hidden="true"></span><code>#FFFFFF</code> &middot; white</dd></div>
+              <div><dt>Body &amp; secondary text</dt><dd><span class="swatch swatch-text" aria-hidden="true"></span><code>#000000</code> &middot; black</dd></div>
+              <div><dt>Heading / body font</dt><dd>System sans-serif / system sans-serif</dd></div>
+              <div><dt>Links &amp; buttons</dt><dd><span class="swatch swatch-accent" aria-hidden="true"></span><code>#174EA6</code> &middot; blue</dd></div>
+            </dl>
+            <p class="contrast" data-body-contrast="21.00" data-secondary-contrast="21.00"><strong>21.00:1</strong> body text contrast &middot; AAA text contrast</p>
+            <details class="technical-details"><summary>Type sizes &amp; interaction details</summary><p>Body: 18px, line height 1.75. Name: 32px (28px on narrow screens). Navigation: 17px (16px on narrow screens). No italic body text.</p><p>Font stack: <code>system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif</code>.</p><p data-link-contrast="7.85" data-button-contrast="7.85">Accent link contrast: 7.85:1. White button text: 7.85:1. Underlined links, a blue keyboard-focus outline, and touch targets at least 44px tall.</p></details>
+          </section>
+        </article>
+        <article class="theme-card theme-classic" id="theme-classic" aria-labelledby="classic-title">
+          <header class="card-heading">
+            <p class="eyebrow">Option 02</p>
+            <h2 id="classic-title">Classic editorial</h2>
+            <p>The same white and black, with a book-like serif throughout.</p>
+          </header>
+          <div class="sample">
+            <nav class="sample-nav" aria-label="Classic editorial sample navigation"><strong>Home</strong><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="contact.html">Contact</a></nav>
+            <h3>Dr. Divya Chaudhary</h3>
+            <p class="sample-role">Associate Teaching Professor</p>
+            <p class="sample-secondary">Khoury College of Computer Sciences<br>Northeastern University &mdash; Seattle</p>
+            <h4>Research with real-world impact.</h4>
+            <p class="reading-sample">My research spans health informatics, social media analysis, machine learning for social good, AI for health, and agentic AI.</p>
+            <ul class="tags" aria-label="Sample research areas"><li>Health informatics</li><li>AI for health</li><li>Agentic AI</li></ul>
+            <div class="course-sample"><h4>In the classroom</h4><p><strong>CS 6140:</strong> Machine Learning<br><strong>CS 6620:</strong> Fundamentals of Cloud Computing</p></div>
+            <div class="sample-actions"><a class="sample-button" href="research.html">Explore research &rarr;</a><a href="contact.html">Get in touch</a></div>
+          </div>
+          <section class="specifications" aria-labelledby="classic-specs">
+            <h3 id="classic-specs">The recipe</h3>
+            <dl class="specs">
+              <div><dt>Background</dt><dd><span class="swatch swatch-background" aria-hidden="true"></span><code>#FFFFFF</code> &middot; white</dd></div>
+              <div><dt>Body &amp; secondary text</dt><dd><span class="swatch swatch-text" aria-hidden="true"></span><code>#000000</code> &middot; black</dd></div>
+              <div><dt>Heading / body font</dt><dd>Georgia serif / Georgia serif</dd></div>
+              <div><dt>Links &amp; buttons</dt><dd><span class="swatch swatch-accent" aria-hidden="true"></span><code>#1D4D38</code> &middot; forest green</dd></div>
+            </dl>
+            <p class="contrast" data-body-contrast="21.00" data-secondary-contrast="21.00"><strong>21.00:1</strong> body text contrast &middot; AAA text contrast</p>
+            <details class="technical-details"><summary>Type sizes &amp; interaction details</summary><p>Body: 18px, line height 1.8. Name: 32px (28px on narrow screens). Navigation: 17px (16px on narrow screens). No italic body text.</p><p>Font stack: <code>Georgia, "Times New Roman", serif</code>.</p><p data-link-contrast="9.67" data-button-contrast="9.67">Accent link contrast: 9.67:1. White button text: 9.67:1. Underlined links, a forest-green keyboard-focus outline, and touch targets at least 44px tall.</p></details>
+          </section>
+        </article>
+        <article class="theme-card theme-daylight" id="theme-daylight" aria-labelledby="daylight-title">
+          <header class="card-heading">
+            <p class="eyebrow">Option 03</p>
+            <h2 id="daylight-title">Soft daylight</h2>
+            <p>A nearly white warm background, black text, and mixed typography.</p>
+          </header>
+          <div class="sample">
+            <nav class="sample-nav" aria-label="Soft daylight sample navigation"><strong>Home</strong><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="contact.html">Contact</a></nav>
+            <h3>Dr. Divya Chaudhary</h3>
+            <p class="sample-role">Associate Teaching Professor</p>
+            <p class="sample-secondary">Khoury College of Computer Sciences<br>Northeastern University &mdash; Seattle</p>
+            <h4>Research with real-world impact.</h4>
+            <p class="reading-sample">My research spans health informatics, social media analysis, machine learning for social good, AI for health, and agentic AI.</p>
+            <ul class="tags" aria-label="Sample research areas"><li>Health informatics</li><li>AI for health</li><li>Agentic AI</li></ul>
+            <div class="course-sample"><h4>In the classroom</h4><p><strong>CS 6140:</strong> Machine Learning<br><strong>CS 6620:</strong> Fundamentals of Cloud Computing</p></div>
+            <div class="sample-actions"><a class="sample-button" href="research.html">Explore research &rarr;</a><a href="contact.html">Get in touch</a></div>
+          </div>
+          <section class="specifications" aria-labelledby="daylight-specs">
+            <h3 id="daylight-specs">The recipe</h3>
+            <dl class="specs">
+              <div><dt>Background</dt><dd><span class="swatch swatch-background" aria-hidden="true"></span><code>#FFFEF8</code> &middot; warm white</dd></div>
+              <div><dt>Body &amp; secondary text</dt><dd><span class="swatch swatch-text" aria-hidden="true"></span><code>#000000</code> &middot; black</dd></div>
+              <div><dt>Heading / body font</dt><dd>Georgia serif / Arial sans-serif</dd></div>
+              <div><dt>Links &amp; buttons</dt><dd><span class="swatch swatch-accent" aria-hidden="true"></span><code>#6B3818</code> &middot; warm brown</dd></div>
+            </dl>
+            <p class="contrast" data-body-contrast="20.78" data-secondary-contrast="20.78"><strong>20.78:1</strong> body text contrast &middot; AAA text contrast</p>
+            <details class="technical-details"><summary>Type sizes &amp; interaction details</summary><p>Body: 18px, line height 1.75. Name: 32px (28px on narrow screens). Navigation: 17px (16px on narrow screens). No italic body text.</p><p>Heading stack: <code>Georgia, "Times New Roman", serif</code>. Body stack: <code>Arial, Helvetica, sans-serif</code>.</p><p data-link-contrast="9.43" data-button-contrast="9.53">Accent link contrast: 9.43:1. White button text: 9.53:1. Underlined links, a brown keyboard-focus outline, and touch targets at least 44px tall.</p></details>
+          </section>
+        </article>
+        <article class="theme-card theme-cool" id="theme-cool" aria-labelledby="cool-title">
+          <header class="card-heading">
+            <p class="eyebrow">Option 04 &middot; Applied to the website</p>
+            <h2 id="cool-title">Cool &amp; clear</h2>
+            <p>A pale blue-white background and the wider letterforms of Verdana.</p>
+          </header>
+          <div class="sample">
+            <nav class="sample-nav" aria-label="Cool and clear sample navigation"><strong>Home</strong><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="contact.html">Contact</a></nav>
+            <h3>Dr. Divya Chaudhary</h3>
+            <p class="sample-role">Associate Teaching Professor</p>
+            <p class="sample-secondary">Khoury College of Computer Sciences<br>Northeastern University &mdash; Seattle</p>
+            <h4>Research with real-world impact.</h4>
+            <p class="reading-sample">My research spans health informatics, social media analysis, machine learning for social good, AI for health, and agentic AI.</p>
+            <ul class="tags" aria-label="Sample research areas"><li>Health informatics</li><li>AI for health</li><li>Agentic AI</li></ul>
+            <div class="course-sample"><h4>In the classroom</h4><p><strong>CS 6140:</strong> Machine Learning<br><strong>CS 6620:</strong> Fundamentals of Cloud Computing</p></div>
+            <div class="sample-actions"><a class="sample-button" href="research.html">Explore research &rarr;</a><a href="contact.html">Get in touch</a></div>
+          </div>
+          <section class="specifications" aria-labelledby="cool-specs">
+            <h3 id="cool-specs">The recipe</h3>
+            <dl class="specs">
+              <div><dt>Background</dt><dd><span class="swatch swatch-background" aria-hidden="true"></span><code>#F5F9FF</code> &middot; cool white</dd></div>
+              <div><dt>Body &amp; secondary text</dt><dd><span class="swatch swatch-text" aria-hidden="true"></span><code>#000000</code> &middot; black</dd></div>
+              <div><dt>Heading / body font</dt><dd>Verdana sans-serif / Verdana sans-serif</dd></div>
+              <div><dt>Links &amp; buttons</dt><dd><span class="swatch swatch-accent" aria-hidden="true"></span><code>#273C75</code> &middot; indigo</dd></div>
+            </dl>
+            <p class="contrast" data-body-contrast="19.88" data-secondary-contrast="19.88"><strong>19.88:1</strong> body text contrast &middot; AAA text contrast</p>
+            <details class="technical-details"><summary>Type sizes &amp; interaction details</summary><p>Body: 18px, line height 1.75. Name: 32px (28px on narrow screens). Navigation: 17px (16px on narrow screens). No italic body text.</p><p>Font stack: <code>Verdana, Geneva, sans-serif</code>.</p><p data-link-contrast="9.99" data-button-contrast="10.56">Accent link contrast: 9.99:1. White button text: 10.56:1. Underlined links, an indigo keyboard-focus outline, and touch targets at least 44px tall.</p></details>
+          </section>
+        </article>
+      </div>
+      <details class="reference">
+        <summary>Optional reference: the original ivory &amp; green palette</summary>
+        <p>This sample preserves the previous palette and font stacks with the same comparison content. It is a historical reference. Notice the colored secondary text and smaller body size as well as the background.</p>
+        <article class="theme-card theme-original" aria-labelledby="current-title">
+          <header class="card-heading"><p class="eyebrow">Original palette &middot; reference only</p><h2 id="current-title">Ivory &amp; green</h2><p>The previous colors and type, for comparison.</p></header>
+          <div class="sample">
+            <nav class="sample-nav" aria-label="Original palette sample navigation"><strong>Home</strong><a href="research.html">Research</a><a href="teaching.html">Teaching</a><a href="contact.html">Contact</a></nav>
+            <h3>Dr. Divya Chaudhary</h3>
+            <p class="sample-role">Associate Teaching Professor</p>
+            <p class="sample-secondary">Khoury College of Computer Sciences<br>Northeastern University &mdash; Seattle</p>
+            <h4>Research with real-world impact.</h4>
+            <p class="reading-sample">My research spans health informatics, social media analysis, machine learning for social good, AI for health, and agentic AI.</p>
+            <ul class="tags" aria-label="Sample research areas"><li>Health informatics</li><li>AI for health</li><li>Agentic AI</li></ul>
+            <div class="course-sample"><h4>In the classroom</h4><p><strong>CS 6140:</strong> Machine Learning<br><strong>CS 6620:</strong> Fundamentals of Cloud Computing</p></div>
+            <div class="sample-actions"><a class="sample-button" href="research.html">Explore research &rarr;</a><a href="contact.html">Get in touch</a></div>
+          </div>
+          <section class="specifications" aria-labelledby="current-specs">
+            <h3 id="current-specs">The original recipe</h3>
+            <dl class="specs">
+              <div><dt>Background</dt><dd><span class="swatch swatch-background" aria-hidden="true"></span><code>#F8F6F0</code> &middot; ivory</dd></div>
+              <div><dt>Body text</dt><dd><span class="swatch swatch-text" aria-hidden="true"></span><code>#203D34</code> &middot; deep green</dd></div>
+              <div><dt>Heading / body font</dt><dd>Georgia serif / Avenir Next sans-serif</dd></div>
+              <div><dt>Links</dt><dd><span class="swatch swatch-accent" aria-hidden="true"></span><code>#79513B</code> &middot; brown accent</dd></div>
+            </dl>
+            <p class="contrast" data-body-contrast="10.93" data-secondary-contrast="5.58"><strong>10.93:1</strong> body text contrast &middot; secondary text: <strong>5.58:1</strong> (<code>#59665D</code>)</p>
+            <details class="technical-details"><summary>Type sizes &amp; interaction details</summary><p>Body: 17px, line height 1.7. Name: 32px (28px on narrow screens) for this comparison layout. The website uses different heading sizes.</p><p>Heading stack: <code>Georgia, "Times New Roman", serif</code>. Body stack: <code>"Avenir Next", Avenir, "Segoe UI", sans-serif</code>.</p><p data-link-contrast="6.36" data-button-contrast="6.88">Brown accent link contrast: 6.36:1. White text on the brown comparison button: 6.88:1. The previous website design used green buttons; this demo uses the accent color consistently across all five samples.</p></details>
+          </section>
+        </article>
+      </details>
+      <section class="decision-note" aria-labelledby="decision-title">
+        <h2 id="decision-title">You can mix the ingredients.</h2>
+        <p>Option 04 is selected, but the ingredients can still be mixed later. For example: the white background from 01, the Georgia headings from 02, and the Arial body from 03. The alternatives remain here if you want to refine the theme in the future.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
