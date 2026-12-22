@@ -1,23 +1,25 @@
 # Website redesign preview
 
-The `www-root/` directory contains only public website files. The original website
-pages at the repository root are unchanged. Once pushed to the existing GitHub
-Pages deployment, open `www-root/` beneath the live site's URL to view the redesign.
+The `docs/` directory contains only public website files. The original website
+pages at the repository root are unchanged. While GitHub Pages publishes from the
+repository root, open `docs/` beneath the live site's URL to view the redesign.
+Selecting `/docs` as the publishing source instead serves the redesign at the
+site's root URL.
 Repository documentation, `.gitignore`, and `CNAME` remain at the repository root.
 Both ignore files were blank when the nested copy was removed; there were no
 additional ignore rules to merge.
 
 ## Pages
 
-- [Home](www-root/index.html): profile, professional links, research overview, and InsightX lab invitation.
-- [Research](www-root/research.html): recent Scholar publications followed by the
+- [Home](docs/index.html): profile, professional links, research overview, and InsightX lab invitation.
+- [Research](docs/research.html): recent Scholar publications followed by the
   existing publication list, preserved in its original order.
-- [Teaching](www-root/teaching.html): the eight supplied numbered courses and the
+- [Teaching](docs/teaching.html): the eight supplied numbered courses and the
   special-topics course "Generative AI in Health." Its course number has not been
   verified. The future-courses section is commented out; replace its illustrative
   content with a confirmed schedule before removing the enclosing HTML comment.
-- [Contact](www-root/contact.html): existing contact information and professional links.
-- [Theme comparison](www-root/themes.html): four lighter alternatives with pure
+- [Contact](docs/contact.html): existing contact information and professional links.
+- [Theme comparison](docs/themes.html): four lighter alternatives with pure
   black body text, plus an optional original-palette reference. The self-contained
   experiment compares colors, typography, contrast, and interactive link styles.
   Option 04 is marked as selected and is applied to the preview website. Jumping
@@ -29,14 +31,14 @@ The selected theme is **Cool & clear (option 04)**: `#F5F9FF` page background,
 panels. Headings and body text use `Verdana, Geneva, sans-serif`; body text is 18px
 with a 1.75 line height. Large callouts also use pale panels with black text.
 
-All internal page, stylesheet, and image links are relative to `www-root/`.
+All internal page, stylesheet, and image links are relative to `docs/`.
 Professional profiles, the lab website, and email links use their external URLs.
 There are no scripts, external fonts, package dependencies, or build steps.
 
 Google Scholar, GitHub, LinkedIn, and faculty-profile links appear beneath the
 home-page affiliation. The pages have no footer. Only assets referenced by the
 five HTML entry points, including their stylesheet dependencies, are kept in
-`www-root/`; the theme-comparison page is retained as an entry point.
+`docs/`; the theme-comparison page is retained as an entry point.
 
 The header stays visible while scrolling. Browsers supporting CSS scroll-driven
 animations gradually compact its spacing over the first 120 pixels of scrolling
@@ -83,13 +85,16 @@ From the repository root, run:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit `http://127.0.0.1:8000/www-root/` or open
-`http://127.0.0.1:8000/www-root/themes.html` for the theme experiment.
+Visit `http://127.0.0.1:8000/docs/` or open
+`http://127.0.0.1:8000/docs/themes.html` for the theme experiment.
 Stop the server with Ctrl+C. The pages also work when opened directly as files.
 
-## Moving the preview live
+## Publishing with GitHub Pages
 
-When approved, copy the HTML pages and the `styles/` and `img/` directories from
-`www-root/` to the repository root, replacing the old versions. Keep the root
-deployment configuration (including `CNAME`) in place. No internal URL changes
-are needed. The theme experiment can be removed once a theme has been selected.
+When approved, in the repository's **Settings > Pages**, choose **Deploy from a
+branch**, select the deployment branch, and choose **/docs** as the source folder.
+Save the setting after pushing the renamed directory. This publishes the redesign
+at the site's root URL without copying files over the original website or changing
+internal links. Repository Pages settings are not changed by the directory rename.
+If using a custom domain, confirm it in Pages settings for the new publishing
+source. The theme experiment can be removed once it is no longer needed.
